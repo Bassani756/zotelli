@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://azotelli.com.br/sitemap.xml

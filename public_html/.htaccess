@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Redireciona /index.html diretamente para a URL oficial da página inicial.
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[\s?]) [NC]
+RewriteRule ^index\.html$ https://azotelli.com.br/ [R=301,L]
+
+# Consolida HTTP e www no domínio canônico sem www.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^azotelli\.com\.br$ [NC]
+RewriteRule ^ https://azotelli.com.br%{REQUEST_URI} [R=301,L]
