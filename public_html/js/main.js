@@ -47,20 +47,25 @@ document.addEventListener('DOMContentLoaded', () => {
         '.approach-item, .section-title'
     );
 
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                revealObserver.unobserve(entry.target); // Stop watching once revealed
-            }
+    // Sem IntersectionObserver ou com movimento reduzido, o conteúdo fica sempre visível.
+    const canAnimate = 'IntersectionObserver' in window &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (canAnimate) {
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target); // Stop watching once revealed
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => {
+            el.classList.add('reveal-init');
+            revealObserver.observe(el);
         });
-    }, { threshold: 0.12 });
 
-    revealElements.forEach(el => {
-        el.classList.add('reveal-init');
-        revealObserver.observe(el);
-    });
-
+    }
     // ─── FAQ Accordion Logic ───────────────────────────────────
     const faqItems = document.querySelectorAll('.faq-item');
 
