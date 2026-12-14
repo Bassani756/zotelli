@@ -27,13 +27,18 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.addEventListener('click', () => {
             menuToggle.classList.toggle('active');
             menuOverlay.classList.toggle('active');
-            document.body.style.overflow = menuOverlay.classList.contains('active') ? 'hidden' : '';
+            const isOpen = menuOverlay.classList.contains('active');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+            document.body.style.overflow = isOpen ? 'hidden' : '';
         });
 
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
                 menuToggle.classList.remove('active');
                 menuOverlay.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Abrir menu');
                 document.body.style.overflow = '';
             });
         });
@@ -74,8 +79,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (question) {
             question.addEventListener('click', () => {
                 const isActive = item.classList.contains('active');
-                faqItems.forEach(other => other.classList.remove('active'));
-                if (!isActive) item.classList.add('active');
+                faqItems.forEach(other => {
+                    other.classList.remove('active');
+                    const otherQuestion = other.querySelector('.faq-question');
+                    if (otherQuestion) otherQuestion.setAttribute('aria-expanded', 'false');
+                });
+                if (!isActive) {
+                    item.classList.add('active');
+                    question.setAttribute('aria-expanded', 'true');
+                }
             });
         }
     });

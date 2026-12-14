@@ -1,6 +1,6 @@
 RewriteEngine On
-# Página padrão da Hostinger não deve ser acessível publicamente.
-RewriteRule ^default\.php$ - [R=404,L]
+# Página padrão da Hostinger foi removida e deve responder como conteúdo extinto.
+RewriteRule ^default\.php$ - [R=410,L]
 
 # Redireciona /index.html diretamente para a URL oficial da página inicial.
 RewriteCond %{THE_REQUEST} \s/+index\.html(?:[\s?]) [NC]

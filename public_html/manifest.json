@@ -1,15 +1,20 @@
 {
-  "name": "Ana Zotelli - Engenharia",
-  "short_name": "Zotelli",
-  "description": "Engenharia de Segurança Contra Incêndio e Laudos Técnicos em Curitiba.",
+  "name": "A Zotelli - Engenharia de Segurança Contra Incêndio",
+  "short_name": "A Zotelli",
+  "description": "Projetos de segurança contra incêndio, ART e laudo de hidrantes em Curitiba.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#00134d",
   "theme_color": "#00134d",
   "icons": [
     {
-      "src": "images/favicon.png",
-      "sizes": "248x214",
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png"
     }
   ]
