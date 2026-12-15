@@ -428,6 +428,7 @@ p {
 .benefits-card, .get-card {
     background-color: var(--text-white);
     padding: 48px 32px;
+    box-sizing: border-box; /* height: 100% + padding não pode passar da célula do grid */
     border-radius: 20px;
     text-align: center;
     transition: var(--transition-smooth);
@@ -1003,13 +1004,14 @@ footer {
 
 .contact-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 32px;
 }
 
 .contact-card {
     background-color: #f8fafc;
     padding: 48px 32px;
+    box-sizing: border-box; /* height: 100% + padding não pode passar da célula do grid */
     border-radius: 16px;
     text-align: center;
     transition: var(--transition-smooth);
@@ -1078,6 +1080,8 @@ footer {
     font-weight: 600;
     font-size: 18px;
     transition: var(--transition-fast);
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .contact-info-text {
@@ -1475,7 +1479,10 @@ footer {
         width: 100%;
     }
 
-    .about-container,
+    .about-container {
+        width: 100%;
+        box-sizing: border-box;
+    }
     .about-container.split {
         width: 100%;
         box-sizing: border-box;
@@ -1583,6 +1590,13 @@ footer {
         max-width: 100%;
         padding: 16px; /* Minimal padding as requested */
     }
+    .get-card {
+        padding: 24px 20px;
+        border-color: rgba(0, 19, 77, 0.12);
+    }
+    .contact-card {
+        padding: 32px 24px;
+    }
 
     .cta {
         padding: 40px 5%;
@@ -1643,6 +1657,9 @@ footer {
     .contact-grid, .get-grid, .process-grid {
         grid-template-columns: 1fr;
         gap: 20px;
+    }
+    .get-grid {
+        gap: 28px;
     }
 
     .about-hero {
