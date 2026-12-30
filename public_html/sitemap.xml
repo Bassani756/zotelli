@@ -2,14 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://azotelli.com.br/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://azotelli.com.br/sobre.html</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://azotelli.com.br/servicos.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://azotelli.com.br/avcb-clcb-curitiba.html</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://azotelli.com.br/contato.html</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

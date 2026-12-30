@@ -35,7 +35,7 @@
         ['.whatsapp-btn', 'botao_flutuante'],
         ['.mobile-menu-overlay', 'menu_celular'],
         ['header', 'cabecalho'],
-        ['.hero', 'topo_da_pagina'],
+        ['.hero, .about-hero', 'topo_da_pagina'],
         ['.contact-card', 'cartao_de_contato'],
         ['.cta', 'chamada_final'],
         ['footer', 'rodape']
