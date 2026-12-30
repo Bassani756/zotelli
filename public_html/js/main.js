@@ -91,21 +91,4 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     });
-
-    // ─── WhatsApp Click Fallback ───────────────────────────────
-    const whatsappUrl = 'https://api.whatsapp.com/send?phone=554195819668';
-    document.addEventListener('click', (e) => {
-        const target = e.target.closest('a, button');
-        if (!target) return;
-        const text = target.innerText.toLowerCase();
-        
-        // Se for um botão de especialista, análise técnica ou fale conosco
-        if (text.includes('especialista') || text.includes('análise técnica') || text.includes('fale conosco')) {
-            // Previne a ação padrão para termos certeza que nosso script vai rodar
-            if (target.tagName === 'BUTTON' || target.tagName === 'A') {
-                e.preventDefault();
-                window.open(whatsappUrl, '_blank');
-            }
-        }
-    });
 });
